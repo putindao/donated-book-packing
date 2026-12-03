@@ -2,6 +2,9 @@
 
 ```text
 === CẤU TRÚC DỮ LIỆU ===
+// Quy ước kích thước (Flat Stacking):
+// - Item : (length, width) là kích thước mặt bìa sách, height là độ dày cuốn sách
+// - Box  : inner(L, W) là kích thước mặt đáy hộp, inner.H là chiều cao lòng hộp
 Item    : id, set_id, length, width, height, weight, school_id
 Box     : id, school_id, inner(L, W, H), max_weight, items[], weight,
           status ∈ {OPEN, SEALED}, label, footprint
@@ -54,17 +57,22 @@ FUNCTION FindAffectedBoxes(request, state)
 10  RETURN affected
 END FUNCTION
 
-=== KIỂM TRA CHỨA ĐƯỢC ===
+=== KIỂM TRA CHỨA ĐƯỢC (XẾP CHỒNG PHẲNG) ===
+// Sách đặt nằm ngang sát đáy hộp (L x W) và xếp chồng theo chiều cao (H)
 FUNCTION CanHold(box, new_items[])
  1  all_items ← box.items + new_items
- 2  FOR EACH it IN new_items DO
- 3      IF sort(it.length, it.width, it.height) KHÔNG <= sort(box.inner) từng phần tử THEN
- 4          RETURN false                      // không đặt vừa theo bất kỳ hướng nào
- 5      END IF
- 6  END FOR
- 7  IF SUM(weight of all_items) > box.max_weight THEN RETURN false
- 8  IF SUM(volume of all_items) > volume(box.inner) THEN RETURN false
- 9  RETURN true
+ 2  IF SUM(weight of all_items) > box.max_weight THEN
+ 3      RETURN false                          // quá tải trọng hộp
+ 4  END IF
+ 5  FOR EACH it IN new_items DO
+ 6      IF sort(it.length, it.width) KHÔNG <= sort(box.inner.L, box.inner.W) từng phần tử THEN
+ 7          RETURN false                      // mặt bìa sách vượt quá đáy hộp (kể cả khi xoay 90°)
+ 8      END IF
+ 9  END FOR
+10  IF SUM(height of all_items) > box.inner.H THEN
+11      RETURN false                          // tổng độ dày chồng sách vượt quá chiều cao hộp
+12  END IF
+13  RETURN true
 END FUNCTION
 
 === LIỆT KÊ PHƯƠNG ÁN ===
@@ -82,10 +90,11 @@ FUNCTION EnumerateOptions(request, state, affected)
  8      RETURN options
  9  END IF
 
-    // --- REPLACE: tách thành REMOVE + ADD (nếu cùng hộp thì gộp thành 1 lần mở hộp)
+    // --- REPLACE: tách thành REMOVE + ADD (trừ item cũ khỏi danh sách trước khi check CanHold;
+    //              nếu cùng hộp thì gộp thành 1 lần mở hộp)
 10  IF request.type = REPLACE THEN
-11      xử lý như REMOVE(request.old_item_id) rồi ADD(request.item), cộng dồn chi phí,
-        dùng chung một lần T_UNSEAL cho cùng một hộp
+11      tạm loại bỏ request.old_item_id khỏi hộp chứa nó (giải phóng height & weight),
+        sau đó chạy logic ADD(request.item), cộng dồn chi phí và dùng chung 1 lần T_UNSEAL nếu cùng hộp
 12  END IF
 
     // --- ADD: ba nhóm phương án
