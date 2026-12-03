@@ -73,9 +73,4 @@ Dữ liệu cốt lõi cần giữ:
 (2) Trạng thái hiện tại của gói hàng (đã niêm phong, chứa 2 cuốn sách bộ) để đánh giá chi phí mở lại; 
 (3) Danh sách hộp khả dụng khác với kích thước tương ứng; 
 (4) Mối quan hệ giữa số lượng hộp thêm vào và không gian xe còn lại; 
-(5) Thời gian thực hiện thao tác đóng gói lại so với thời gian xe đến. Chi tiết có thể bỏ qua hoặc trừu tượng hóa: Màu sắc, hình dáng cụ thể của sách, tên riêng của từng cuốn sách (trừ khi ảnh hưởng đến việc xếp chồng), vị trí chính xác của các cuốn sách trong hộp cũ (chỉ cần biết chúng có thể xếp lại được). 
-
-Giả định quan trọng cần làm rõ: 
-- Thời gian đóng gói lại là một giá trị cố định hay phụ thuộc vào số lượng sách? 
-- Không gian xe được đo lường bằng đơn vị nào (số hộp hay thể tích) và mối quan hệ tuyến tính giữa kích thước hộp với không gian xe có được duy trì? 
-- Nếu không có thông tin cụ thể về danh sách hộp dự phòng và mức độ khẩn cấp chính xác của thời gian, quyết định cuối cùng giữa hai phương án vẫn ở dạng bất định.
+(5) Thời gian thực hiện thao tác đóng gói lại so với thời gian xe đến. Chi tiết có thể bỏ qua hoặc trừu tượng hóa: Màu sắc, hình dáng cụ thể của sách, tên riêng của từng cuốn sách (trừ khi ảnh hưởng đến việc xếp chồng), vị trí chính xác của các cuốn sách trong hộp cũ (chỉ cần biết chúng có thể xếp lại được).
