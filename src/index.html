@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Packing Donated Books — CT Decision System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">CT</div>
+      <div>
+        <h1>Packing Donated Books</h1>
+        <p class="subtitle">Hệ thống Ra quyết định Đóng gói & Quản lý Thay đổi (Flat Stacking)</p>
+      </div>
+    </div>
+    <div class="presets-bar">
+      <span class="preset-label">Kịch bản mẫu:</span>
+      <button class="btn-preset active" data-preset="atlas">1. Atlas 34cm (Gốc)</button>
+      <button class="btn-preset" data-preset="tight_van">2. Xe sắp đầy</button>
+      <button class="btn-preset" data-preset="keep_set">3. Giữ nguyên bộ sách</button>
+      <button class="btn-preset" data-preset="escalate">4. Sát giờ (Escalate)</button>
+      <button class="btn-preset" data-preset="replace">5. Đổi sách (Replace)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- CỘT TRÁI: TRẠNG THÁI HỆ THỐNG & THAM SỐ -->
+    <section class="panel left-panel">
+      <div class="panel-header">
+        <h2>1. Trạng thái Kho & Xe (State)</h2>
+        <button id="btn-reset" class="btn-secondary btn-sm">Reset kịch bản</button>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <label for="inp-time-left">Thời gian còn lại (phút)</label>
+          <input type="number" id="inp-time-left" min="0" step="1" value="12" />
+          <span class="hint">Ngưỡng gấp: ≤ <b id="lbl-crit-time">10</b> phút</span>
+        </div>
+        <div class="metric-card">
+          <label for="inp-van-space">Chỗ trống trên xe (slot)</label>
+          <input type="number" id="inp-van-space" min="0" step="1" value="2" />
+          <span class="hint">1 hộp chuẩn = 1–2 slot</span>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-keep-set" checked />
+          <span><code>KEEP_SET_TOGETHER</code> — Không tách sách cùng <code>set_id</code></span>
+        </label>
+      </div>
+
+      <div class="sub-section">
+        <h3>Hộp đang đóng gói cho Trường A</h3>
+        <div id="school-boxes-list" class="card-list"></div>
+      </div>
+
+      <div class="sub-section">
+        <h3>Hộp trống dự phòng trong kho (Stock)</h3>
+        <div id="stock-boxes-list" class="card-list"></div>
+      </div>
+
+      <details class="params-details">
+        <summary>Cấu hình thời gian thao tác (Params)</summary>
+        <div class="params-grid">
+          <div><label>T_UNSEAL</label><input type="number" id="p-unseal" value="2" min="0" /></div>
+          <div><label>T_PACK / cuốn</label><input type="number" id="p-pack" value="1.5" min="0" step="0.5" /></div>
+          <div><label>T_WEIGH</label><input type="number" id="p-weigh" value="1" min="0" /></div>
+          <div><label>T_LABEL</label><input type="number" id="p-label" value="1" min="0" /></div>
+          <div><label>T_SEAL</label><input type="number" id="p-seal" value="1.5" min="0" step="0.5" /></div>
+          <div><label>CRITICAL_TIME</label><input type="number" id="p-crit" value="10" min="1" /></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- CỘT GIỮA: YÊU CẦU THAY ĐỔI (REQUEST) -->
+    <section class="panel mid-panel">
+      <div class="panel-header">
+        <h2>2. Yêu cầu Thay đổi (Request)</h2>
+      </div>
+
+      <form id="request-form" class="req-form">
+        <div class="form-group">
+          <label for="req-type">Loại yêu cầu (<code>request.type</code>)</label>
+          <select id="req-type">
+            <option value="ADD">ADD — Thêm sách mới</option>
+            <option value="REMOVE">REMOVE — Bỏ bớt sách</option>
+            <option value="REPLACE">REPLACE — Đổi sách cũ lấy sách mới</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="grp-old-item" style="display: none;">
+          <label for="req-old-item">Sách cũ cần bỏ/đổi (<code>old_item_id</code>)</label>
+          <select id="req-old-item"></select>
+        </div>
+
+        <div id="grp-new-item">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="item-id">Mã sách (<code>id</code>)</label>
+              <input type="text" id="item-id" value="BK-ATLAS-01" required />
+            </div>
+            <div class="form-group">
+              <label for="item-set">Mã bộ (<code>set_id</code>)</label>
+              <input type="text" id="item-set" value="" placeholder="VD: SET-GEO" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="item-name">Tên sách</label>
+            <input type="text" id="item-name" value="World Atlas (34cm)" required />
+          </div>
+
+          <div class="form-row-4">
+            <div class="form-group">
+              <label for="item-l">Dài L (cm)</label>
+              <input type="number" id="item-l" value="34" min="1" step="0.5" required />
+            </div>
+            <div class="form-group">
+              <label for="item-w">Rộng W (cm)</label>
+              <input type="number" id="item-w" value="25" min="1" step="0.5" required />
+            </div>
+            <div class="form-group">
+              <label for="item-h">Dày H (cm)</label>
+              <input type="number" id="item-h" value="3" min="0.5" step="0.5" required />
+            </div>
+            <div class="form-group">
+              <label for="item-wt">Nặng (kg)</label>
+              <input type="number" id="item-wt" value="1.4" min="0.1" step="0.1" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button type="submit" class="btn-primary">Chạy Thuật Toán (HandleChange)</button>
+        </div>
+      </form>
+
+      <div class="sub-section">
+        <h3>Kiểm tra nhanh Flat Stacking (<code>CanHold</code>)</h3>
+        <div id="canhold-preview" class="canhold-box"></div>
+      </div>
+    </section>
+
+    <!-- CỘT PHẢI: KẾT QUẢ & TRACE THUẬT TOÁN -->
+    <section class="panel right-panel">
+      <div class="panel-header">
+        <h2>3. Phân tích & Quyết định</h2>
+      </div>
+      <div id="result-area" class="result-area">
+        <div class="empty-state">
+          Nhấn <b>"Chạy Thuật Toán (HandleChange)"</b> hoặc chọn một kịch bản mẫu ở trên để xem hệ thống phân tích phương án.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="algorithm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
