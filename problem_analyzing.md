@@ -1,6 +1,6 @@
 # CT Problem Analyzer
 
-## Mô tả bài toán
+## Problem Description
 5. Packing Donated Books 
 The coordinator prepares a book list for each school. Volunteers select boxes, pack and weigh 
 them, then label and seal them. Two books from the same set have already been sealed in a small 
@@ -9,63 +9,63 @@ cm long. The small box is only 30 cm long inside. Using another box takes up mor
 vehicle, while repacking the books in a larger box takes time. The coordinator wants each school 
 to receive all its books and to know which boxes need to be adjusted when a request changes.
 
-## Các bên liên quan
-- **[Dữ kiện]** Coordinator (Điều phối viên)
-  - Giải thích: Người chuẩn bị danh sách sách và muốn biết hộp nào cần điều chỉnh khi yêu cầu thay đổi.
-- **[Dữ kiện]** Volunteers (Tình nguyện viên)
-  - Giải thích: Người thực hiện chọn hộp, đóng gói, cân, dán nhãn và niêm phong.
-- **[Dữ kiện]** School A (Trường A)
-  - Giải thích: Bên nhận sách, đã yêu cầu thêm một cuốn atlas.
-- **[Giả định]** Vehicle/Transport (Phương tiện vận chuyển)
-  - Giải thích: Được đề cập là sắp đến và có giới hạn không gian, ảnh hưởng đến quyết định đóng gói.
+## Stakeholders
+- **[Fact]** Coordinator
+  - Explanation: Prepares the book list and wants to know which boxes need adjustment when a request changes.
+- **[Fact]** Volunteers
+  - Explanation: Select boxes, pack, weigh, label, and seal them.
+- **[Fact]** School A
+  - Explanation: The book recipient, which has requested an additional atlas.
+- **[Assumption]** Vehicle/Transport
+  - Explanation: Mentioned as arriving soon and having limited space, which affects the packing decision.
 
-## Dữ liệu đầu vào
-- **[Dữ kiện]** Danh sách sách cho mỗi trường
-  - Giải thích: Coordinator chuẩn bị danh sách này để đóng gói.
-- **[Dữ kiện]** Kích thước bên trong của hộp nhỏ (30 cm)
-  - Giải thích: Thông số vật lý của hộp hiện tại chứa sách cho Trường A.
-- **[Dữ kiện]** Kích thước của cuốn atlas mới (34 cm)
-  - Giải thích: Thông số kích thước của vật phẩm cần thêm vào.
-- **[Dữ kiện]** Trạng thái hiện tại: 2 cuốn sách cùng bộ đã được niêm phong trong hộp nhỏ
-  - Giải thích: Tình trạng ban đầu của gói hàng cho Trường A.
-- **[Dữ kiện]** Yêu cầu bổ sung từ Trường A
-  - Giải thích: Sự kiện kích hoạt vấn đề cần giải quyết.
-- **[Giả định]** Danh sách các hộp khác có sẵn và kích thước của chúng
-  - Giải thích: Để quyết định dùng hộp khác hay đóng gói lại, cần biết thông tin về các hộp khả dụng khác.
-- **[Giả định]** Không gian còn lại trong xe
-  - Giải thích: Cần biết để đánh giá tác động của việc sử dụng thêm hộp.
+## Inputs
+- **[Fact]** Book list for each school
+  - Explanation: The coordinator prepares this list for packing.
+- **[Fact]** Inner dimension of the small box (30 cm)
+  - Explanation: The physical specification of the current box holding books for School A.
+- **[Fact]** Dimension of the new atlas (34 cm)
+  - Explanation: The size specification of the item to be added.
+- **[Fact]** Current status: 2 books from the same set are already sealed in a small box
+  - Explanation: The initial state of the package for School A.
+- **[Fact]** Additional request from School A
+  - Explanation: The event triggering the problem that needs to be solved.
+- **[Assumption]** List of other available boxes and their dimensions
+  - Explanation: Needed to decide whether to use another box or repack, requiring information on other available boxes.
+- **[Assumption]** Remaining space in the vehicle
+  - Explanation: Needed to evaluate the impact of using an additional box.
 
-## Kết quả đầu ra
-- **[Dữ kiện]** Quyết định về cách xử lý gói hàng cho Trường A (dùng hộp mới hay đóng gói lại)
-  - Giải thích: Kết quả trực tiếp của việc giải quyết xung đột kích thước.
-- **[Dữ kiện]** Danh sách các hộp cần điều chỉnh khi có yêu cầu thay đổi
-  - Giải thích: Coordinator muốn biết cụ thể hộp nào cần thay đổi.
-- **[Dữ kiện]** Gói hàng hoàn chỉnh chứa tất cả sách cho Trường A
-  - Giải thích: Mục tiêu cuối cùng là trường nhận đủ sách.
+## Outputs
+- **[Fact]** Decision on how to handle the package for School A (use a new box or repack)
+  - Explanation: The direct result of resolving the size conflict.
+- **[Fact]** List of boxes that need adjustment when a request changes
+  - Explanation: The coordinator wants to know specifically which boxes need to be changed.
+- **[Fact]** Complete package containing all books for School A
+  - Explanation: The ultimate goal is for the school to receive all its books.
 
-## Ràng buộc
-- **[Dữ kiện]** Hộp nhỏ chỉ dài 30 cm bên trong, không chứa được atlas 34 cm
-  - Giải thích: Ràng buộc vật lý ngăn cản việc thêm sách vào hộp hiện tại.
-- **[Dữ kiện]** Sử dụng hộp khác làm tốn thêm không gian trong xe
-  - Giải thích: Ràng buộc về tài nguyên vận chuyển.
-- **[Dữ kiện]** Đóng gói lại sách vào hộp lớn tốn thời gian
-  - Giải thích: Ràng buộc về thời gian trước khi xe đến.
-- **[Dữ kiện]** Xe sắp đến (thời gian gấp rút)
-  - Giải thích: Ràng buộc thời gian thực tế.
-- **[Dữ kiện]** Mỗi trường phải nhận đủ tất cả sách của mình
-  - Giải thích: Yêu cầu bắt buộc về tính toàn vẹn của gói hàng.
+## Constraints
+- **[Fact]** The small box is only 30 cm long inside, unable to fit the 34 cm atlas
+  - Explanation: A physical constraint preventing the book from being added to the current box.
+- **[Fact]** Using another box takes up more space in the vehicle
+  - Explanation: A transportation resource constraint.
+- **[Fact]** Repacking the books into a larger box takes time
+  - Explanation: A time constraint before the vehicle arrives.
+- **[Fact]** The vehicle is arriving soon (urgent timeframe)
+  - Explanation: A practical time constraint.
+- **[Fact]** Each school must receive all of its books
+  - Explanation: A mandatory requirement regarding package completeness.
 
-## Mục tiêu
-- **[Dữ kiện]** Đảm bảo Trường A nhận được tất cả sách, bao gồm cả atlas mới
-  - Giải thích: Mục tiêu chính của coordinator.
-- **[Dữ kiện]** Xác định được hộp nào cần điều chỉnh khi yêu cầu thay đổi
-  - Giải thích: Mục tiêu về khả năng theo dõi và phản ứng với thay đổi.
-- **[Giả định]** Tối ưu hóa việc sử dụng không gian xe và thời gian đóng gói
-  - Giải thích: Suy luận từ việc đề cập đến các nhược điểm của hai phương án (tốn không gian vs tốn thời gian).
+## Objectives
+- **[Fact]** Ensure School A receives all books, including the new atlas
+  - Explanation: The primary objective of the coordinator.
+- **[Fact]** Identify which boxes need adjustment when a request changes
+  - Explanation: The objective regarding traceability and responsiveness to changes.
+- **[Assumption]** Optimize vehicle space usage and packing time
+  - Explanation: Inferred from mentioning the drawbacks of both options (taking up space vs. taking time).
 
-## Câu hỏi cần làm rõ
-- Có bao nhiêu hộp khác có sẵn và kích thước cụ thể của chúng là bao nhiêu?
-- Thời gian cụ thể còn lại trước khi xe đến là bao lâu?
-- Không gian còn lại trong xe là bao nhiêu và có giới hạn cụ thể nào không?
-- Có quy tắc nào về việc không được tách các cuốn sách cùng một bộ ra khỏi nhau không?
-- Chi phí hoặc mức độ ưu tiên giữa việc tiết kiệm không gian xe và tiết kiệm thời gian đóng gói là như thế nào?
+## Clarifying Questions
+- How many other boxes are available, and what are their specific dimensions?
+- How much exact time is left before the vehicle arrives?
+- How much space is remaining in the vehicle, and are there any specific limits?
+- Is there any rule prohibiting books from the same set from being separated?
+- What is the cost or priority level between saving vehicle space versus saving packing time?
